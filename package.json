@@ -24,7 +24,7 @@
     "emdash": "^1.6.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "simple-icons": "^16.38.1"
+    "simple-icons": "^16.40.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
