@@ -15,24 +15,24 @@
     "typecheck": "astro check"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.10",
-    "@astrojs/react": "^7.1.9",
-    "@emdash-cms/cloudflare": "^1.7.1",
-    "@emdash-cms/plugin-forms": "^0.2.16",
+    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/react": "^7.1.10",
+    "@emdash-cms/cloudflare": "^1.8.0",
+    "@emdash-cms/plugin-forms": "^0.2.17",
     "@getbutters/js": "0.2.2",
-    "astro": "^7.4.14",
-    "emdash": "^1.7.1",
+    "astro": "^7.5.1",
+    "emdash": "^1.8.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "simple-icons": "^16.40.0"
+    "simple-icons": "^16.41.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@cloudflare/workers-types": "^5.20261207.1",
+    "@cloudflare/workers-types": "^5.20261211.1",
     "@tailwindcss/vite": "^4.3.5",
     "daisyui": "^5.8.3",
     "tailwindcss": "^4.3.5",
-    "wrangler": "^4.172.1"
+    "wrangler": "^4.173.1"
   },
   "packageManager": "bun@1.4.5",
   "trustedDependencies": [
