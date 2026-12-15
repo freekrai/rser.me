@@ -24,7 +24,7 @@ const Trigger = href ? "a" : "button";
 			<Trigger
 				href={href}
 				type={href ? undefined : "button"}
-				class="relative mb-4 flex min-h-14 w-full cursor-pointer items-center justify-center rounded-full border border-primary/80 bg-base-100 px-14 py-4 text-center font-medium shadow-[0_0_5px_color-mix(in_oklab,var(--color-primary)_25%,transparent)] transition hover:border-primary hover:bg-base-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+				class="pill mb-4 w-full cursor-pointer px-14 py-4 font-medium"
 				aria-haspopup="dialog"
 				aria-controls={id}
 				data-open-dialog={id}
@@ -41,10 +41,11 @@ const Trigger = href ? "a" : "button";
 					</svg>
 				) : null}
 				{label}
+				<span class="absolute right-5 top-1/2 -translate-y-1/2 text-base-content/30" aria-hidden="true">→</span>
 			</Trigger>
 
 			<dialog id={id} class="modal modal-bottom sm:modal-middle" aria-labelledby={`${id}-title`}>
-				<div class="modal-box max-h-[85dvh] rounded-t-3xl sm:rounded-3xl">
+				<div class="modal-box max-h-[85dvh] rounded-t-3xl shadow-[0_8px_40px_rgb(15_23_42/0.18)] sm:rounded-3xl">
 					<form method="dialog">
 						<button class="btn btn-sm btn-circle btn-ghost absolute right-3 top-3" aria-label="Close">✕</button>
 					</form>

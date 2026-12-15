@@ -24,7 +24,7 @@ const external = /^https?:\/\//i.test(value.url);
 			rel={external ? "noopener noreferrer" : undefined}
 			title={value.description || undefined}
 			data-track-label={value.title}
-			class="relative mb-4 flex min-h-14 items-center justify-center rounded-full border border-primary/80 bg-base-100 px-14 py-4 text-center shadow-[0_0_5px_color-mix(in_oklab,var(--color-primary)_25%,transparent)] transition hover:border-primary hover:bg-base-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+			class="pill mb-4 px-14 py-4"
 		>
 			{value.thumbnail && (
 				<span class="absolute left-2 top-1/2 size-10 -translate-y-1/2 overflow-hidden rounded-full">
@@ -32,8 +32,10 @@ const external = /^https?:\/\//i.test(value.url);
 				</span>
 			)}
 			<span class="font-medium">{value.title}</span>
-			{value.badge && (
+			{value.badge ? (
 				<span class="badge badge-sm badge-soft badge-primary absolute right-3 top-1/2 -translate-y-1/2">{value.badge}</span>
+			) : (
+				<span class="absolute right-5 top-1/2 -translate-y-1/2 text-base-content/30" aria-hidden="true">{external ? "↗" : "→"}</span>
 			)}
 		</a>
 	)
