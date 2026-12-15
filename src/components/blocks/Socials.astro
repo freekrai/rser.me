@@ -14,14 +14,14 @@ const profiles = value.profiles ?? [];
 			{profiles.map((p) => (
 				<a
 					href={sanitizeHref(p.url)}
-					class="text-primary transition-colors hover:text-primary/70"
+					class="rounded-full text-primary transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
 					target="_blank"
 					rel="me noopener noreferrer"
 					title={p.label || p.platform}
 					data-track-label={p.label || p.platform}
 				>
 					<span class="sr-only">{p.label || p.platform}</span>
-					<SocialIcon platform={p.platform} class="size-6" />
+					<SocialIcon platform={p.platform} class="size-5" />
 				</a>
 			))}
 		</nav>

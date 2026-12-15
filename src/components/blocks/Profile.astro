@@ -15,7 +15,7 @@ const fallbackSrc = settings.logo?.url ?? "/avatar.jpg";
 				width={192}
 				height={192}
 				priority
-				class="mx-auto mb-4 size-24 rounded-full border-2 border-primary/25 object-cover shadow-sm"
+				class="mx-auto mb-4 size-24 rounded-full object-cover ring-4 ring-base-100 shadow-[0_8px_24px_color-mix(in_oklab,var(--color-primary)_18%,transparent)]"
 			/>
 		) : (
 			<img
@@ -23,10 +23,10 @@ const fallbackSrc = settings.logo?.url ?? "/avatar.jpg";
 				alt={value.name}
 				width="192"
 				height="192"
-				class="mx-auto mb-4 size-24 rounded-full border-2 border-primary/25 object-cover shadow-sm"
+				class="mx-auto mb-4 size-24 rounded-full object-cover ring-4 ring-base-100 shadow-[0_8px_24px_color-mix(in_oklab,var(--color-primary)_18%,transparent)]"
 			/>
 		)
 	}
-	<h1 class="text-2xl font-bold">{value.name}</h1>
+	<h1 class="text-2xl font-bold tracking-tight">{value.name}</h1>
 	{value.bio && <p class="mt-1 text-balance text-base-content/70">{value.bio}</p>}
 </header>
