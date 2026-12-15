@@ -4,15 +4,16 @@
 	themes: light --default, dark --prefersdark;
 }
 
-/* Matches the linktree-astro look: blue-50 page, blue-500 accents, white pills. */
+/* "Soft white": white page with a faint blue glow, shadowed white pills, blue-600 accents.
+   Dark mode mirrors it on slate. Spec: docs/superpowers/specs/2026-12-15-soft-white-design.md */
 @plugin "daisyui/theme" {
 	name: "light";
 	default: true;
 	--color-base-100: #ffffff;
-	--color-base-200: oklch(97% 0.014 254.604); /* blue-50 */
-	--color-base-300: oklch(93.2% 0.032 255.585); /* blue-100 */
-	--color-base-content: oklch(27.8% 0.033 256.848); /* gray-800 */
-	--color-primary: oklch(62.3% 0.214 259.815); /* blue-500 */
+	--color-base-200: #ffffff;
+	--color-base-300: oklch(92.9% 0.013 255.508); /* slate-200 */
+	--color-base-content: oklch(20.8% 0.042 265.755); /* slate-900 */
+	--color-primary: oklch(54.6% 0.245 262.881); /* blue-600 */
 	--color-primary-content: #ffffff;
 	--radius-box: 1rem;
 }
@@ -20,10 +21,58 @@
 @plugin "daisyui/theme" {
 	name: "dark";
 	prefersdark: true;
-	--color-base-200: oklch(20% 0.03 260);
+	--color-base-100: oklch(20.8% 0.042 265.755); /* slate-900 */
+	--color-base-200: oklch(12.9% 0.042 264.695); /* slate-950 */
+	--color-base-300: oklch(27.9% 0.041 260.031); /* slate-800 */
+	--color-base-content: oklch(96.8% 0.007 247.896); /* slate-100 */
 	--color-primary: oklch(70.7% 0.165 254.624); /* blue-400 */
 	--color-primary-content: oklch(20% 0.04 260);
 	--radius-box: 1rem;
+}
+
+/* Page backdrop: a faint blue glow at the top, fading into the base colour. */
+@utility page-glow {
+	background-color: var(--color-base-200);
+	background-image: radial-gradient(120% 60% at 50% 0%, oklch(96.2% 0.018 272.314) 0%, transparent 55%); /* indigo-50 */
+	background-repeat: no-repeat;
+	@media (prefers-color-scheme: dark) {
+		background-image: radial-gradient(120% 60% at 50% 0%, oklch(28.2% 0.091 267.935 / 0.55) 0%, transparent 55%); /* blue-950 */
+	}
+}
+
+/* Link and dialog pills: borderless white surface on a soft layered shadow; lifts on hover.
+   Dark mode swaps the shadow for a faint ring. */
+@utility pill {
+	position: relative;
+	display: flex;
+	min-height: 3.5rem;
+	align-items: center;
+	justify-content: center;
+	border-radius: 9999px;
+	background-color: var(--color-base-100);
+	text-align: center;
+	box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 4px 14px rgb(15 23 42 / 0.06);
+	transition: transform 150ms ease, box-shadow 150ms ease;
+	&:hover {
+		transform: translateY(-1px);
+		box-shadow: 0 2px 4px rgb(15 23 42 / 0.07), 0 10px 24px rgb(15 23 42 / 0.1);
+	}
+	&:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 2px;
+	}
+	@media (prefers-color-scheme: dark) {
+		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+		&:hover {
+			box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 10px 24px rgb(0 0 0 / 0.35);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+		&:hover {
+			transform: none;
+		}
+	}
 }
 
 @theme inline {
