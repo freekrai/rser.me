@@ -44,7 +44,7 @@ This template ships with `.mcp.json`, `.cursor/mcp.json`, and `.vscode/mcp.json`
 
 ## This Site
 
-rser.me is an open-source (MIT) link-in-bio and short-link site. It uses Tailwind CSS 4, daisyUI 5 and the Geist font: a blue-50 page, a wave and cloud backdrop, and white pill links. It deploys to Cloudflare Workers (D1 `rser`, R2 `rser-media`) at rser.me, and `www` 301s to the apex in `src/worker.ts`. `README.md` covers setup and the files a fork changes.
+rser.me is an open-source (MIT) link-in-bio and short-link site. It uses Tailwind CSS 4, daisyUI 5 and the Geist font: the "Soft white" look: a white page with a faint blue glow at the top, borderless white pill links on soft shadows (the `pill` utility in `src/styles/global.css`), blue-600 accents, and a matching slate dark mode that follows the visitor's system setting. Design note: `docs/superpowers/specs/2026-12-15-soft-white-design.md`. It deploys to Cloudflare Workers (D1 `rser`, R2 `rser-media`) at rser.me, and `www` 301s to the apex in `src/worker.ts`. `README.md` covers setup and the files a fork changes.
 
 **Use bun only** (never npm or pnpm). `bunfig.toml` enforces a 24-hour `minimumReleaseAge`, with EmDash packages exempt. If `bun install` refuses a version, keep the previous range rather than removing the safeguard.
 
