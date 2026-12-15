@@ -19,3 +19,4 @@ data.db-*
 # Local agent state
 .omc
 .memsearch
+.superpowers/
