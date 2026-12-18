@@ -51,10 +51,10 @@ bun run deploy                    # cf deploy (builds, then deploys)
 
 The first deploy creates the D1 database and R2 bucket named in `cloudflare.config.ts` and attaches your custom domains. For deploys on push, connect the repo in Workers Builds with build command `npx cf build` and deploy command `npx cf deploy --prebuilt`. Then:
 
-1. Set the encryption key: `bunx emdash secrets generate`, then `bunx wrangler secret put EMDASH_ENCRYPTION_KEY`.
+1. Set the encryption key: `bunx emdash secrets generate`, then `bunx wrangler secret put EMDASH_ENCRYPTION_KEY --name <your-worker>`.
 2. Open `https://<your-domain>/_emdash/admin` and finish setup.
 3. For form emails, onboard a sending subdomain in Cloudflare Email Sending and use it in `astro.config.mjs`.
-4. Optional: for GetButters, set `PUBLIC_BUTTERS_KEY`, `BUTTERS_API_KEY` and `BUTTERS_PROJECT_ID` as Worker secrets. Restrict the publishable key to your domain in GetButters. Without these, nothing is tracked.
+4. Optional: for GetButters, set `PUBLIC_BUTTERS_KEY`, `BUTTERS_API_KEY` and `BUTTERS_PROJECT_ID` as Worker secrets (`bunx wrangler secret put <NAME> --name <your-worker>`). Restrict the publishable key to your domain in GetButters. Without these, nothing is tracked.
 
 The seed only applies to an empty database. After the first deploy, change the schema through the admin or the EmDash MCP server.
 
