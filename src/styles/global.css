@@ -87,7 +87,8 @@
 /* Theme the forms plugin's markup with daisyUI tokens */
 .ec-form {
 	--ec-form-gap: 1rem;
-	--ec-form-field-border: var(--border) solid var(--color-base-300);
+	/* 45% of the text colour keeps field edges at ~3:1 (light) / ~4:1 (dark) against the dialog (WCAG 1.4.11). */
+	--ec-form-field-border: var(--border) solid color-mix(in oklab, var(--color-base-content) 45%, transparent);
 	--ec-form-field-radius: var(--radius-field);
 	--ec-form-field-padding: 0.5rem 0.75rem;
 	--ec-form-field-bg: var(--color-base-100);
