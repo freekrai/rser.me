@@ -32,7 +32,7 @@ If you fork this for your own domain, change these:
 
 | File | What to change |
 | --- | --- |
-| `wrangler.jsonc` | Worker `name`, the `routes` custom domains, `EMDASH_SITE_URL`, and the D1/R2 names |
+| `cloudflare.config.ts` | Worker `name`, the `domains`, `EMDASH_SITE_URL`, and the D1/R2 names. Delete the `SESSION` entry (it pins rser.me's own KV namespace); the first deploy then creates one for you |
 | `src/worker.ts` | The `www` to apex redirect host |
 | `astro.config.mjs` | The `cloudflareEmail()` From address (must be a verified sender on a domain onboarded to Email Sending) |
 | `src/layouts/Base.astro` | Remove or replace the Lulu analytics script |
@@ -46,10 +46,10 @@ Everything else, including your links, bio and short links, is content you edit 
 
 ```bash
 bunx wrangler login
-bun run deploy                    # astro build && wrangler deploy
+bun run deploy                    # cf deploy (builds, then deploys)
 ```
 
-The first deploy creates the D1 database and R2 bucket named in `wrangler.jsonc` and attaches your custom domains. Then:
+The first deploy creates the D1 database and R2 bucket named in `cloudflare.config.ts` and attaches your custom domains. For deploys on push, connect the repo in Workers Builds with build command `npx cf build` and deploy command `npx cf deploy --prebuilt`. Then:
 
 1. Set the encryption key: `bunx emdash secrets generate`, then `bunx wrangler secret put EMDASH_ENCRYPTION_KEY`.
 2. Open `https://<your-domain>/_emdash/admin` and finish setup.
